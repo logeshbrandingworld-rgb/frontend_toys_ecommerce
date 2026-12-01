@@ -5,7 +5,7 @@ import { useApp } from "./Providers";
 import ToyImage from "./ToyImage";
 import { fmt, pct } from "@/lib/config";
 
-function ProductCard({ p, showRating = true }) {
+function ProductCard({ p }) {
   const { addToCart, wish, toggleWish } = useApp(); const off = pct(p.price, p.mrp); const w = wish.includes(p.id);
   const hasVar = p.variants?.length > 0, out = p.stock <= 0;
   return (
@@ -16,7 +16,6 @@ function ProductCard({ p, showRating = true }) {
       <div className="pbody">
         <span className="age">{p.ageLabel}</span>
         <h3><Link href={`/catalog/${p.slug}`}>{p.name}</Link></h3>
-        {showRating && <div className="rate" aria-label={`Rating ${p.rating} (demo)`}>★ {p.rating} <small>({p.reviewCount} demo)</small></div>}
         <div className="price"><b>{fmt(p.price)}</b>{off > 0 && <s>{fmt(p.mrp)}</s>}</div>
         {out ? <button className="btn ghost sm" disabled>Out of stock</button>
           : hasVar ? <Link className="btn sm" href={`/catalog/${p.slug}`}>Select options</Link>

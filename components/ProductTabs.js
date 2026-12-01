@@ -3,12 +3,8 @@ import { useState } from "react";
 export default function ProductTabs({ p }) {
   const T = [
     ["Description", <p key="d">{p.description}</p>],
-    ["Why Play", <ul key="w">{p.benefits.map((b) => <li key={b}>{b}</li>)}</ul>],
-    ["How to Play", <ol key="h">{p.howToPlay.map((b) => <li key={b}>{b}</li>)}</ol>],
     ["Specifications", <table key="s" className="spec"><tbody>{Object.entries(p.specs).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>],
     ["Guidance & Safety", <ul key="g">{p.safety.map((b) => <li key={b}>{b}</li>)}</ul>],
-    ["Care", <ul key="c">{p.care.map((b) => <li key={b}>{b}</li>)}</ul>],
-    ["Return & Exchange", <p key="r">{p.returnInfo}</p>],
   ];
   const [a, setA] = useState(0);
   const key = (e) => { if (e.key === "ArrowRight") setA((a + 1) % T.length); if (e.key === "ArrowLeft") setA((a + T.length - 1) % T.length); };

@@ -32,7 +32,7 @@ export default function AuthForm({ mode }) {
   };
   return (
     <div className="authpage"><form className="card auth" onSubmit={submit} noValidate>
-      <h1>{c.title}</h1><p className="demo">Demo form – no real account is created.</p>
+      <h1>{c.title}</h1>
       {c.fields.map((f) => { const pw = f === "password" || f === "confirm"; return (
         <div key={f} className="fld"><label htmlFor={f}>{L[f]}</label>
           <div className="pwrow"><input id={f} type={pw && !show ? "password" : f === "email" ? "email" : "text"} value={v[f] || ""} aria-invalid={!!e[f]} aria-describedby={e[f] ? `${f}-e` : undefined}
