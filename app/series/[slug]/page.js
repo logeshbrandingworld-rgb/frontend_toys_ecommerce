@@ -1,0 +1,11 @@
+import { notFound } from "next/navigation";
+import ListingPage from "@/components/ListingPage";
+import { getTaxonomy } from "@/lib/api";
+import { pageMeta } from "@/lib/seo";
+const find = async (s) => (await getTaxonomy()).series.find((x) => x.slug === s);
+export async function generateMetadata({ params }) { const { slug } = await params; const x = await find(slug); return x ? pageMeta(x.name, "Browse toys: " + x.name) : {}; }
+export default async function Page({ params }) {
+  const { slug } = await params;
+  const x = await find(slug); if (!x) notFound();
+  return <ListingPage title={x.name} desc={x.blurb} crumbs={[["Shop by Series", "/catalog"]]} preset={{ series: slug }} />;
+}
