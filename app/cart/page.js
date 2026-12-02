@@ -5,6 +5,7 @@ import ToyImage from "@/components/ToyImage";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { fmt } from "@/lib/config";
 import { OrderSummary } from "@/components/OrderSummary";
+import { getProductPath } from "@/lib/productUrls";
 
 export default function Cart() {
   const { ready, cart, setQty, removeItem } = useApp();
@@ -13,8 +14,8 @@ export default function Cart() {
     <div className="wrap pagehead"><h1>Your Cart</h1></div>
     {!cart.length ? <div className="wrap empty"><h2>Your cart is empty</h2><p>Add some toys to get started.</p><Link className="btn" href="/catalog">Continue shopping</Link></div> :
     <div className="wrap cartgrid"><ul className="lines">{cart.map((i) => (
-      <li key={i.key} className="line"><Link href={`/catalog/${i.slug}`} className="lthumb"><ToyImage item={i} alt={i.name} /></Link>
-        <div className="linfo"><Link href={`/catalog/${i.slug}`}><b>{i.name}</b></Link>{i.variantLabel && <small>{i.variantLabel}</small>}<small>SKU {i.sku}</small><span>{fmt(i.price)} each</span>
+      <li key={i.key} className="line"><Link href={getProductPath(i)} className="lthumb"><ToyImage item={i} alt={i.name} /></Link>
+        <div className="linfo"><Link href={getProductPath(i)}><b>{i.name}</b></Link>{i.variantLabel && <small>{i.variantLabel}</small>}<small>SKU {i.sku}</small><span>{fmt(i.price)} each</span>
           <div className="qty"><button onClick={() => setQty(i.key, i.qty - 1)} disabled={i.qty <= 1} aria-label={`Decrease quantity of ${i.name}`}>−</button><span aria-live="polite">{i.qty}</span>
             <button onClick={() => setQty(i.key, i.qty + 1)} disabled={i.qty >= i.stock} aria-label={`Increase quantity of ${i.name}`}>+</button></div></div>
         <div className="lright"><b>{fmt(i.price * i.qty)}</b><button className="link" onClick={() => removeItem(i.key)}>Remove</button></div></li>))}</ul>

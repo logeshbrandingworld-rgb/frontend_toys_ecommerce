@@ -1,30 +1,10 @@
-import { notFound } from "next/navigation";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import ProductView from "@/components/ProductView";
-import ProductTabs from "@/components/ProductTabs";
-import FaqList from "@/components/FaqList";
-import ProductCard from "@/components/ProductCard";
-import ProductVideo from "@/components/ProductVideo";
-import { getProduct, getRelated, getFaqs, getTaxonomy } from "@/lib/api";
-import { PRODUCTS } from "@/lib/mockData";
-import { MOCK } from "@/lib/config";
-import { buildMeta, productJsonLd, clip } from "@/lib/seo";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getProduct } from "@/lib/api";
+import { getProductPath } from "@/lib/productUrls";
 
-export function generateStaticParams() { return MOCK ? PRODUCTS.map((p) => ({ slug: p.slug })) : []; }
-export async function generateMetadata({ params }) {
+export default async function LegacyProductRedirect({ params }) {
   const { slug } = await params;
-  const p = await getProduct(slug); if (!p) return {};
-  return buildMeta({}, { title: p.name, description: clip(p.short) });
-}
-export default async function Page({ params }) {
-  const { slug } = await params;
-  const p = await getProduct(slug); if (!p) notFound();
-  const [related, faqs, tax] = await Promise.all([getRelated(p), getFaqs(), getTaxonomy()]);
-  const cat = tax.categories.find((c) => c.slug === p.category); const ld = productJsonLd(p);
-  return (<>
-    {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
-    <Breadcrumbs items={[["Home", "/"], ["Shop", "/catalog"], [cat?.name || "Category", `/category/${p.category}`], [p.name]]} />
-    <ProductView p={p} /><ProductTabs p={p} /><ProductVideo product={p} />
-    {related.length > 0 && <section className="sec wrap"><h2>Related Products</h2><div className="pgrid">{related.map((r) => <ProductCard key={r.id} p={r} />)}</div></section>}
-    <FaqList faqs={faqs} /></>);
+  const product = await getProduct(slug);
+  if (!product) notFound();
+  permanentRedirect(getProductPath(product));
 }

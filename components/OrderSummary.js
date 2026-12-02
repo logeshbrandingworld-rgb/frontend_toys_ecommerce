@@ -2,10 +2,11 @@
 import { useState } from "react";
 import { useApp } from "./Providers";
 import { fmt, SHIPPING } from "@/lib/config";
-export function OrderSummary({ shipping, edit = true }) {
+export function OrderSummary({ shipping, edit = true, title = "Order Summary", itemCount }) {
   const { totals: t, coupon, applyCoupon } = useApp(); const [c, setC] = useState(coupon); const [m, setM] = useState("");
   const ship = shipping ?? t.shipping, total = t.subtotal - t.couponOff + ship;
-  return (<div className="card summary"><h2>Order Summary</h2>
+  const heading = itemCount == null ? title : `${title} (${itemCount} ${itemCount === 1 ? "Item" : "Items"})`;
+  return (<div className="card summary"><h2>{heading}</h2>
     <dl><dt>Items total (MRP)</dt><dd>{fmt(t.subtotal + t.saving)}</dd>
       {t.saving > 0 && <><dt>Discount</dt><dd className="ok">−{fmt(t.saving)}</dd></>}
       {t.couponOff > 0 && <><dt>Coupon ({coupon})</dt><dd className="ok">−{fmt(t.couponOff)}</dd></>}

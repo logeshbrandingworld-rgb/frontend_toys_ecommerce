@@ -28,7 +28,7 @@ export default function Providers({ children }) {
     const stock = variant?.stock ?? p.stock;
     setCart((cur) => {
       const ex = cur.find((i) => i.key === key);
-      const line = { key, id: p.id, slug: p.slug, name: p.name, ageLabel: p.ageLabel, art: variant?.art || (variant?.color ? { ...p.art, color: variant.color } : p.art),
+      const line = { key, id: p.id, slug: p.slug, category: p.category, series: p.series, name: p.name, ageLabel: p.ageLabel, src: p.src, art: variant?.art || (variant?.color ? { ...p.art, color: variant.color } : p.art),
         variantLabel: variant ? `${variant.type}: ${variant.label}` : "", sku: variant?.sku || p.sku, price: variant?.price ?? p.price, mrp: variant?.mrp ?? p.mrp ?? variant?.price ?? p.price, stock };
       const next = ex ? cur.map((i) => i.key === key ? { ...i, qty: Math.min(stock, i.qty + qty) } : i) : [...cur, { ...line, qty: Math.min(stock, qty) }];
       wr("toy_cart", next); return next;

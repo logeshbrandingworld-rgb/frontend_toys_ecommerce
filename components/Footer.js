@@ -36,16 +36,18 @@ export default function Footer() {
             <li><Link href="/category/wooden-toys">Shop by Categories</Link></li><li><Link href="/wholesale">Wholesale</Link></li></ul></div>
           <div className="company-details"><h3>Company Details</h3><address>
             <b>{COMPANY.name}</b>
-            <div className="company-detail-row"><span className="company-detail-icon" aria-hidden="true">●</span><span><strong>Contact Person</strong><br />Rajesh Kumar</span></div>
+            <div className="company-detail-row"><span className="company-detail-icon" aria-hidden="true">●</span><span><strong>Contact Person</strong><br />{COMPANY.contactPerson}</span></div>
             <div className="company-detail-row"><span className="company-detail-icon" aria-hidden="true">●</span><span><strong>Address</strong><br />{COMPANY.address}</span></div>
-            <a className="company-directions" href="https://www.google.com/maps/search/?api=1&query=Little+Oak+Toys" target="_blank" rel="noopener noreferrer">Get Directions</a>
-            <div className="company-detail-row"><span className="company-detail-icon" aria-hidden="true">☎</span><span><strong>Call Us</strong><br /><a href={`tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`}>{COMPANY.phone}</a></span></div>
+          </address></div>
+          <div className="company-contact-details"><h3>Get Directions &amp; Call Us</h3><address>
+            <a className="company-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.address)}`} target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <div className="company-detail-row"><span className="company-detail-icon" aria-hidden="true">☎</span><span><strong>Call Us</strong><br /><a href={`tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`}>{COMPANY.phone}</a>/<a href={`tel:${COMPANY.alternatePhone.replace(/[^\d+]/g, "")}`}>{COMPANY.alternatePhone}</a><br />{COMPANY.hours}</span></div>
             <div className="company-actions">
               <a href={`sms:${COMPANY.phone.replace(/[^\d+]/g, "")}`}>✉ Send SMS</a>
               <a href={`mailto:${COMPANY.email}`}>✉ Send Email</a>
             </div>
           </address></div>
-          <div><h3>Little Oak Family</h3><Newsletter compact />
+          <div><h3>3ITOYS</h3><Newsletter compact />
             <ul className="social">{COMPANY.social.map((s) => <li key={s.name}><a href={s.url} aria-label={s.name}>{s.name}</a></li>)}</ul></div>
         </div>
         <div className="copy">© {new Date().getFullYear()} {SITE}. All rights reserved.</div>

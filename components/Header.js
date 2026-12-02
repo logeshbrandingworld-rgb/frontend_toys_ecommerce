@@ -116,7 +116,6 @@ export default function Header({ tax }) {
             </li>
           ))}
           <li><Link href="/wholesale" className={isActive("/wholesale") ? "active" : ""} aria-current={isActive("/wholesale") ? "page" : undefined}>Wholesale</Link></li>
-          <li><Link href="/about" className={isActive("/about") ? "active" : ""} aria-current={isActive("/about") ? "page" : undefined}>About Us</Link></li>
         </ul>
       </nav>
       {mobile && <div className="scrim" onClick={() => setMobile(false)} />}

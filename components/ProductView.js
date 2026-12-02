@@ -4,10 +4,12 @@ import Gallery from "./Gallery";
 import ProductActions from "./ProductActions";
 import { fmt, pct } from "@/lib/config";
 import { PAL } from "@/lib/mockData";
+import { getYouTubeId } from "@/lib/youtube";
 
 export default function ProductView({ p }) {
   const [variant, setVariant] = useState(() => p.variants.find((v) => v.stock !== 0) || p.variants[0] || null);
   const price = variant?.price ?? p.price, mrp = variant?.mrp ?? (variant?.price ? null : p.mrp), stock = variant?.stock ?? p.stock, sku = variant?.sku || p.sku, off = pct(price, mrp);
+  const youtubeUrl = [p.youtubeUrl, p.youtube, p.galleryYoutubeUrl].find((url) => getYouTubeId(url)) || null;
   const images = useMemo(() => {
     const art = variant?.color ? { ...p.art, color: variant.color } : p.art;
     return p.images || [
@@ -18,7 +20,7 @@ export default function ProductView({ p }) {
   }, [p, variant]);
   return (
     <div className="pdp wrap">
-      <Gallery images={images} video={p.video} name={p.name} />
+      <Gallery images={images} video={p.video} youtubeUrl={youtubeUrl} name={p.name} />
       <div className="pinfo">
         <span className="age">Recommended age: {p.ageLabel}</span>
         <h1>{p.name}</h1>
